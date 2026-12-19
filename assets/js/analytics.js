@@ -13,6 +13,7 @@
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', id);
+    window.dispatchEvent(new Event('restaurant-analytics-ready'));
     if (document.body.dataset.pageType === 'menu') window.gtag('event', 'view_menu', { menu_name: document.body.dataset.menuName });
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href]');
