@@ -1,0 +1,37 @@
+.site-header { display:flex; align-items:center; justify-content:space-between; height:auto; padding:1rem max(5%, (100% - 960px)/2); width:auto; flex-wrap:wrap; gap:.6rem }
+.site-header .brand { width:132px }
+.site-header nav { display:flex; flex-wrap:wrap; gap:1rem; padding:0 }
+.site-header nav a:hover { text-decoration:underline }
+.menu-page.wrap { max-width:1040px; padding-block:2rem }
+.menu-page h1 { font-size:clamp(2.6rem,6vw,4rem); margin:0; color:var(--wine) }
+.menu-page h1 br { display:none }
+.menu-page .eyebrow,.menu-page h1,.intro { text-align:center }
+.intro { max-width:72ch; margin:1.5rem auto; font-size:.875rem; letter-spacing:.04em }
+.filters:not([hidden]) { display:flex; justify-content:center; flex-wrap:wrap; gap:.55rem; margin:1.6rem auto }
+.filters button { background:white; border:1px solid var(--wine); border-radius:2rem; color:var(--wine); font:inherit; font-size:.875rem; padding:.55rem 1.1rem; min-height:44px; cursor:pointer }
+.filters button:hover { background:var(--cream) }
+.filters button[aria-pressed=true] { background:var(--wine); color:white }
+.filters button:focus-visible { outline:2px solid var(--wine); outline-offset:3px }
+.catalog section { margin-bottom:2rem }
+.catalog h2 { color:var(--wine); padding:.65rem .85rem; background:var(--cream); font-size:clamp(1.3rem,3vw,1.75rem); letter-spacing:.025em; margin-bottom:.5rem }
+.catalog article:not([hidden]),.wines h2 { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:.65rem; align-items:baseline }
+.catalog article { padding:.8rem 0 .8rem .85rem; border-bottom:1px solid #7c1a2e24; break-inside:avoid }
+.catalog section > p { padding-left:.85rem }
+.catalog h3 { font-size:1.17rem; line-height:1.25; margin:0; color:#382129; overflow-wrap:anywhere }
+.catalog span { font:700 1rem/1.4 Lato,Arial,sans-serif; color:var(--wine); text-align:right; font-variant-numeric:tabular-nums }
+.catalog p { font-size:.875rem; line-height:1.5; margin:.4rem 0 0; grid-column:1/-1 }
+.wines article:not([hidden]),.wines h2 { grid-template-columns:minmax(0,1fr) 3rem 3.6rem; padding-inline:.25rem }
+.wines h2 span { font-size:.86rem }
+summary { cursor:pointer; color:var(--wine); padding:1rem 0 }
+.site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; padding:2rem 5% }
+@media(min-width:800px) {
+  .catalog { columns:2; column-gap:3rem }
+  .catalog section { break-inside:avoid }
+  .catalog:not(:has(section:not([hidden]) ~ section:not([hidden]))) { columns:1; max-width:650px; margin:auto }
+}
+@media(max-width:600px) {
+  .site-header { flex-direction:column }
+  .menu-page.wrap { padding:1.5rem 1rem }
+  .catalog h3 { font-size:1.07rem }
+  .filters button { padding-inline:.8rem }
+}
