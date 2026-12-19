@@ -1,4 +1,6 @@
 RewriteEngine On
+RewriteRule ^es/?$ /menu-espanol-comida/ [R=301,L]
+
 
 # Preserve the relevant WordPress permalinks when this site is deployed to Apache/DreamHost.
 RewriteRule ^menu/?$ https://www.potsandbowlscr.com/#menus [R=301,L,NE]

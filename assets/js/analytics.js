@@ -19,6 +19,12 @@
       const link = event.target.closest('a[href]');
       if (!link) return;
       const href = link.getAttribute('href');
+      const whatsapp = href.match(/^https:\/\/wa\.me\/(\d+)/);
+      if (whatsapp) {
+        const restaurant = {'50664403850':'pascual','50684925051':'playa_grande','50685005950':'las_catalinas'}[whatsapp[1]];
+        window.gtag('event', 'reservation_whatsapp', { restaurant, page_path: location.pathname });
+        return;
+      }
       const eventName = href.startsWith('tel:') ? 'contact_click' : href.startsWith('mailto:') ? 'contact_click' : href.includes('google.com/maps') ? 'directions_click' : href.includes('instagram.com') || href.includes('facebook.com') ? 'social_click' : href.includes('/menu-') ? 'select_menu' : '';
       if (eventName) window.gtag('event', eventName, { link_url: link.href, link_text: link.textContent.trim() });
     });
@@ -29,7 +35,9 @@
   if (choice === 'declined') return;
   const banner = document.createElement('aside');
   banner.className = 'analytics-notice';
-  banner.innerHTML = '<p>We use optional analytics to understand site use. <a href="/privacy/">Privacy</a></p><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Accept analytics</button>';
+  if (document.documentElement.lang.startsWith('es')) {
+    banner.innerHTML = '<p>Usamos analítica opcional para entender las visitas. <a href="/privacy/">Privacidad</a></p><button type="button" data-choice="declined">Rechazar</button><button type="button" data-choice="accepted">Aceptar</button>';
+  } else banner.innerHTML = '<p>We use optional analytics to understand site use. <a href="/privacy/">Privacy</a></p><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Accept analytics</button>';
   banner.addEventListener('click', (event) => {
     const choice = event.target.dataset.choice;
     if (!choice) return;
