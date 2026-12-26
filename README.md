@@ -15,7 +15,7 @@ The recovered 2023 All-in-One WP Migration archive includes a historical databas
 
 ## Redirects
 
-`.htaccess` contains permanent redirects for the recovered WordPress page IDs and sends the old `/menu/` Pot & Bowls page to `https://www.potsandbowlscr.com/#menus`. The complete mapping is in `redirects.csv`.
+`.htaccess` contains permanent redirects for the recovered WordPress page IDs and sends the old `/menu/` Pot & Bowls page to `https://www.potsandbowlscr.com/#locations-title`. The complete mapping is in `redirects.csv`.
 
 These Apache redirects become active when the static files are deployed to DreamHost. GitHub Pages does not process `.htaccess`.
 
