@@ -23,14 +23,24 @@
         window.gtag('event', 'select_promotion', {promotion_id:'blossom_discover', creative_slot:'guide_footer', page_path:location.pathname, language:document.documentElement.lang});
         return;
       }
-      const whatsapp = href.match(/^https:\/\/wa\.me\/(\d+)/);
-      if (whatsapp) {
-        const restaurant = {'50664403850':'pascual','50684925051':'playa_grande','50685005950':'las_catalinas'}[whatsapp[1]];
-        window.gtag('event', 'reservation_whatsapp', { restaurant, language:document.documentElement.lang, page_path: location.pathname });
-        return;
+      const details = { page_path: location.pathname, language: document.documentElement.lang };
+      const whatsapp = link.hostname === 'wa.me';
+      const phone = link.protocol === 'tel:';
+      const email = link.protocol === 'mailto:';
+      const map = link.hostname === 'maps.app.goo.gl' || href.includes('google.com/maps');
+      const number = (whatsapp || phone) ? link.pathname.replace(/\D/g, '') : '';
+      const restaurant = { '50664403850': 'pascual', '50684925051': 'playa_grande', '50685005950': 'las_catalinas' }[number]
+        || (map && { '/5hfDzeNkyH8QvWZw8': 'playa_grande', '/t5t8pPE7hECMAvz17': 'las_catalinas' }[link.pathname])
+        || 'pascual';
+      if (restaurant) details.restaurant = restaurant;
+      if (whatsapp || phone || email || map) {
+        details.contact_method = whatsapp ? 'whatsapp' : phone ? 'phone' : email ? 'email' : 'map';
+        window.gtag('event', whatsapp ? 'reservation_whatsapp' : map ? 'directions_click' : 'contact_click', details);
+      } else if (href.includes('instagram.com') || href.includes('facebook.com')) {
+        window.gtag('event', 'social_click', { ...details, network: link.hostname });
+      } else if (link.origin === location.origin && /\/menu[-/]/.test(link.pathname)) {
+        window.gtag('event', 'select_menu', { ...details, menu_path: link.pathname });
       }
-      const eventName = href.startsWith('tel:') ? 'contact_click' : href.startsWith('mailto:') ? 'contact_click' : href.includes('google.com/maps') ? 'directions_click' : href.includes('instagram.com') || href.includes('facebook.com') ? 'social_click' : href.includes('/menu-') ? 'select_menu' : '';
-      if (eventName) window.gtag('event', eventName, { page_path:location.pathname, language:document.documentElement.lang, link_url: link.href, link_text: link.textContent.trim() });
     });
   };
 
